@@ -7,10 +7,13 @@
 #title[
   #typ2tex: Typst to #LaTeX Transpilation For Everyday Typesetting.
 ]
-#author("Woof Meow", "example@mit.edu", "MIT Department of Physics")
+#author("Woof Meow", email: "example@mit.edu", affiliation: ("MIT Department of Physics",))
 #abstract[
   #LaTeX can be frustrating to use, and verbose to write, but due to the language's long and successful history, it has become the de-facto standard for scientific writing the forseeable future. Transpilation offers a way to use #LaTeX and its associated style packages while simultaneously gaining access to recent developments in language tooling for newer typesetting toolchains. #typ2tex offers a proof of concept of how to use existing tooling (specifically pandoc and latexmk) to construct a transpilation pipeline that is viable for day-to-day usage.
 ]
+
+
+#set page(columns: 2)
 
 = Dependencies
 
@@ -73,7 +76,7 @@ It provides a few elementary macros:
 It provides a few useful components one usually needs for a #LaTeX paper:
 - `title`, `abstract`, `acknowledgments`, `appendix`: Each correspond to the #LaTeX macro of the same name and take a single argument for the content to insert.
 - `bibliography_texcompat`: Takes one argument for the name of a bibtex file in the same directory as the template (without `.bib`). Needed to force latex to properly generate bibliographies.
-- `author`: Corresponds to `\author{...}`, `\email{...}` and `\affiliation{...}`. Accepts two to three arguments, which are `name`, `email`, and an optional `affiliation` in that order.
+- `author`: Corresponds to `\author{...}`, `\email{...}` and `\affiliation{...}`. Accepts two to three arguments, which are `name`, optional `email`, and an optional list of `affiliation`s, in that order.
 
 
 
@@ -92,8 +95,8 @@ Tables can be inserted using `#tab`, and can be referenced in the typical typst 
   ([Temperature], [Florpiness ($"glorps" "m"^(-3)$)]),
   (
     ([Hot], [$8.76 plus.minus 1.23$]),
-    ([Cold], [$4.20 plus.minus 0.67$]),
-    ([Pord], [$9.26 plus.minus 1.69$]),
+    ([Cold], [$-4.20 plus.minus 0.67$]),
+    ([Pord], [$|9.26 plus.minus 1.69$]),
   ),
   <tab:my_table>,
 )

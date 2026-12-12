@@ -51,11 +51,17 @@
 } else [
   = Appendix: #title
 ]
-#let author(name, email, affiliation) = if is_latex {
-  latexquot("\\author{" + name + "}\\email{" + email + "}\\affiliation{" + affiliation + "}")
+#let author(name, email: none, affiliation: ()) = if is_latex {
+  latexquot("\\author{" + name + "}")
+  if email != none {
+    latexquot("\\email{" + email + "}")
+  }
+  for a in affiliation {
+    latexquot("\\affiliation{" + a + "}")
+  }
 } else {
   linebreak()
-  raw(":: " + name + " (" + email + ")")
+  raw(":: " + name + (if email != none { " (" + email + ")" } else { "" }))
 }
 #let bibliography_texcompat(bib_file) = if is_latex {
   latexquot("\\bibliography{" + bib_file + "}")

@@ -15,7 +15,7 @@ src_dir = dirname(TEX_FILE_NAME)
 
 
 if len(sys.argv) == 2 and sys.argv[1] == "init":
-    t2t_dir = join(dirname(abspath(__file__)), "test_zone")
+    t2t_dir = join(dirname(abspath(__file__)), "example")
     if len(os.listdir(src_dir)) > 0:
         print("!! cannot init: current directory is not empty")
         sys.exit(1)
