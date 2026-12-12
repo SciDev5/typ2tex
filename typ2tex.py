@@ -17,7 +17,7 @@ src_dir = dirname(TEX_FILE_NAME)
 if len(sys.argv) == 2 and sys.argv[1] == "init":
     t2t_dir = join(dirname(abspath(__file__)), "example")
     if len(os.listdir(src_dir)) > 0:
-        print("!! cannot init: current directory is not empty")
+        print("!! error: cannot init because current directory is not empty")
         sys.exit(1)
     print("initializing the example project in this directory")
     for file in os.listdir(t2t_dir):
@@ -25,7 +25,11 @@ if len(sys.argv) == 2 and sys.argv[1] == "init":
     sys.exit(0)
 
 if len(sys.argv) != 1:
-    print("expected either no arguments or `init`")
+    print("!! error: expected either no arguments or `init`")
+    sys.exit(1)
+
+if not os.access(TEX_FILE_NAME, os.R_OK):
+    print(f"!! error: template tex file ({TEX_FILE_NAME}) does not exist")
     sys.exit(1)
 
 

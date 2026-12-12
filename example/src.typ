@@ -9,7 +9,7 @@
 ]
 #author("Woof Meow", email: "example@mit.edu", affiliation: ("MIT Department of Physics",))
 #abstract[
-  #LaTeX can be frustrating to use, and verbose to write, but due to the language's long and successful history, it has become the de-facto standard for scientific writing the forseeable future. Transpilation offers a way to use #LaTeX and its associated style packages while simultaneously gaining access to recent developments in language tooling for newer typesetting toolchains. #typ2tex offers a proof of concept of how to use existing tooling (specifically pandoc and latexmk) to construct a transpilation pipeline that is viable for day-to-day usage.
+  #LaTeX can be frustrating to use, and verbose to write, but due to the language's long and successful history, it has become the de-facto standard for scientific writing the forseeable future. Transpilation offers a way to use #LaTeX and its associated style packages while simultaneously gaining access to recent developments in language tooling for newer typesetting toolchains. #typ2tex offers a proof of concept of how to use existing tooling (specifically pandoc and latexmk) to construct a typst to #LaTeX transpilation pipeline that is practical for day-to-day usage.
 ]
 
 
@@ -63,7 +63,7 @@ There are four kinds of code replacers that can be used to alter the way #LaTeX 
 
 As an example of the replacers in action, we can use them to determine that this document is currently being rendered with /*%SWAP:#typ2tex and #LaTeX*/typst/*%PAWS*/.
 
-The `/``*%COMMAND:` is case sensitive and may not contain spaces, otherwise it will not be matched and will be left untouched. For example: `/* %INJECT: ... */`, `/*% INJECT: ... */`, `/*%INJECT : ... */`, will all fail to translate and will be left untouched.
+The `/``*%COMMAND:` is case sensitive and may not contain spaces, otherwise it will not be matched and will be left untouched. For example: `/* %INJECT: ... */`, `/*% INJECT: ... */`, and `/*%INJECT : ... */`, will all fail to translate.
 
 == #utils_file_name Helpers
 
@@ -78,18 +78,11 @@ It provides a few useful components one usually needs for a #LaTeX paper:
 - `bibliography_texcompat`: Takes one argument for the name of a bibtex file in the same directory as the template (without `.bib`). Needed to force latex to properly generate bibliographies.
 - `author`: Corresponds to `\author{...}`, `\email{...}` and `\affiliation{...}`. Accepts two to three arguments, which are `name`, optional `email`, and an optional list of `affiliation`s, in that order.
 
-
-
-
-Figures can be inserted using `#fig`, and can be referenced in the typical way you would in typst, (ex. @fig:my_figure).
 #fig(
   "my_figure.png",
   caption: [An example "figure" with an example caption!],
   label: <fig:my_figure>,
 )
-
-
-Tables can be inserted using `#tab`, and can be referenced in the typical typst way (ex. @tab:my_table).
 
 #tab(
   ([Temperature], [Florpiness ($"glorps" "m"^(-3)$)]),
@@ -100,6 +93,10 @@ Tables can be inserted using `#tab`, and can be referenced in the typical typst 
   ),
   <tab:my_table>,
 )
+
+Figures can be inserted using `#fig`, and can be referenced in the typical way you would in typst, (ex. @fig:my_figure).
+Tables can be inserted using `#tab`, and can be referenced in the typical typst way (ex. @tab:my_table).
+
 
 = Quirks
 
